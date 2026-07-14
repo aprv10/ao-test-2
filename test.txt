@@ -1,1 +1,5 @@
-hi
+Reinforcement learning learns by reward and penalty.
+An agent takes actions in an environment.
+It observes states and receives feedback.
+The goal is to maximize long-term return.
+Policies improve through trial and error.
