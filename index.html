@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Input</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        color: #1f2937;
+      }
+
+      main {
+        width: min(90%, 420px);
+        padding: 2rem;
+        border-radius: 12px;
+        background: white;
+        box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+      }
+
+      h1 {
+        margin: 0 0 1.5rem;
+        font-size: 1.5rem;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font: inherit;
+      }
+
+      input:focus {
+        border-color: #2563eb;
+        outline: 3px solid rgb(37 99 235 / 20%);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Enter some text</h1>
+      <label for="text-input">Text</label>
+      <input id="text-input" name="text" type="text" placeholder="Type here..." />
+    </main>
+  </body>
+</html>
