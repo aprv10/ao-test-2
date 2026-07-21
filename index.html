@@ -38,25 +38,45 @@
         font-weight: 600;
       }
 
-      input {
+      input,
+      button {
         width: 100%;
         padding: 0.75rem;
-        border: 1px solid #cbd5e1;
         border-radius: 6px;
         font: inherit;
+      }
+
+      input {
+        border: 1px solid #cbd5e1;
       }
 
       input:focus {
         border-color: #2563eb;
         outline: 3px solid rgb(37 99 235 / 20%);
       }
+
+      button {
+        margin-top: 1rem;
+        border: 0;
+        background: #2563eb;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+      }
     </style>
   </head>
   <body>
     <main>
       <h1>Enter some text</h1>
-      <label for="text-input">Text</label>
-      <input id="text-input" name="text" type="text" placeholder="Type here..." />
+      <form action="result.html" method="get">
+        <label for="text-input">Text</label>
+        <input id="text-input" name="text" type="text" placeholder="Type here..." />
+        <button type="submit">Submit</button>
+      </form>
     </main>
   </body>
 </html>
