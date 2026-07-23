@@ -55,6 +55,18 @@
         outline: 3px solid rgb(37 99 235 / 20%);
       }
 
+      .checkbox {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+        font-weight: 400;
+      }
+
+      .checkbox input {
+        width: auto;
+      }
+
       button {
         margin-top: 1rem;
         border: 0;
@@ -75,6 +87,14 @@
       <form action="result.html" method="get">
         <label for="text-input">Text</label>
         <input id="text-input" name="text" type="text" placeholder="Type here..." />
+        <label class="checkbox">
+          <input name="option-one" type="checkbox" />
+          Option 1
+        </label>
+        <label class="checkbox">
+          <input name="option-two" type="checkbox" />
+          Option 2
+        </label>
         <button type="submit">Submit</button>
       </form>
     </main>
