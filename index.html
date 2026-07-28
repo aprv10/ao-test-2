@@ -3,116 +3,50 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Simple Input</title>
+    <title>Signal Station</title>
     <style>
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        font-family: Arial, sans-serif;
-        background: #f4f6f8;
-        color: #1f2937;
-      }
-
-      main {
-        width: min(90%, 420px);
-        padding: 2rem;
-        border-radius: 12px;
-        background: white;
-        box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
-      }
-
-      h1 {
-        margin: 0 0 1.5rem;
-        font-size: 1.5rem;
-      }
-
-      h2 {
-        margin-top: 2rem;
-        font-size: 1.25rem;
-      }
-
-      label {
-        display: block;
-        margin-bottom: 0.5rem;
-        font-weight: 600;
-      }
-
-      input,
-      button {
-        width: 100%;
-        padding: 0.75rem;
-        border-radius: 6px;
-        font: inherit;
-      }
-
-      input {
-        border: 1px solid #cbd5e1;
-      }
-
-      input:focus {
-        border-color: #2563eb;
-        outline: 3px solid rgb(37 99 235 / 20%);
-      }
-
-      .checkbox {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        margin-top: 0.75rem;
-        font-weight: 400;
-      }
-
-      .checkbox input {
-        width: auto;
-      }
-
-      button {
-        margin-top: 1rem;
-        border: 0;
-        background: #2563eb;
-        color: white;
-        font-weight: 600;
-        cursor: pointer;
-      }
-
-      button:hover {
-        background: #1d4ed8;
-      }
+      :root { color-scheme: dark; --ink: #edf4ff; --muted: #9fb0c9; --line: #273754; --glow: #63e6be; }
+      * { box-sizing: border-box; }
+      body { min-height: 100vh; margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: var(--ink); background: radial-gradient(circle at 10% 0%, #183454 0, #0b1222 42%, #070b14 100%); }
+      .shell { width: min(1050px, 92%); margin: auto; padding: 32px 0 72px; }
+      header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 72px; }
+      .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .82rem; }
+      .orb { width: 13px; height: 13px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 24px var(--glow); }
+      .status { color: var(--glow); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
+      .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 7vw, 88px); align-items: center; }
+      h1 { max-width: 620px; margin: 0 0 20px; font-size: clamp(3rem, 8vw, 6.5rem); line-height: .92; letter-spacing: -.07em; }
+      .accent { color: var(--glow); }
+      .lede { max-width: 480px; color: var(--muted); font-size: 1.12rem; line-height: 1.7; }
+      .panel { padding: clamp(24px, 4vw, 40px); border: 1px solid var(--line); border-radius: 24px; background: rgb(15 24 43 / 82%); box-shadow: 0 25px 80px rgb(0 0 0 / 25%); backdrop-filter: blur(14px); }
+      label { display: block; margin-bottom: 10px; color: #c3d0e5; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      input[type=text] { width: 100%; padding: 15px 16px; border: 1px solid var(--line); border-radius: 12px; outline: none; color: var(--ink); background: #0a1222; font: inherit; }
+      input[type=text]:focus { border-color: var(--glow); box-shadow: 0 0 0 4px rgb(99 230 190 / 12%); }
+      .checkbox { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; color: var(--muted); font-size: .95rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+      .checkbox input { accent-color: var(--glow); width: 17px; height: 17px; }
+      button { width: 100%; margin-top: 26px; padding: 15px; border: 0; border-radius: 12px; color: #07131a; background: var(--glow); font: inherit; font-weight: 800; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+      button:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgb(99 230 190 / 25%); }
+      .note { margin: 20px 0 0; color: #71839f; font-size: .78rem; line-height: 1.5; }
+      .footer { margin-top: 100px; padding-top: 22px; border-top: 1px solid var(--line); color: #71839f; font-size: .8rem; }
+      @media (max-width: 740px) { header { margin-bottom: 50px; } .hero { grid-template-columns: 1fr; } h1 { font-size: clamp(3.5rem, 18vw, 6rem); } }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Enter some text</h1>
-      <form action="result.html" method="get">
-        <label for="text-input">Text</label>
-        <input id="text-input" name="text" type="text" placeholder="Type here..." />
-        <label class="checkbox">
-          <input name="option-one" type="checkbox" />
-          Option 1
-        </label>
-        <label class="checkbox">
-          <input name="option-two" type="checkbox" />
-          Option 2
-        </label>
-        <button type="submit">Submit</button>
-      </form>
-      <section>
-        <h2>About this page</h2>
-        <p>This simple page demonstrates a text input, two selectable options, and a submit action.</p>
-        <p>Scroll down to read more about how the page is structured and how its controls work together.</p>
-        <p>The text field can hold a short message before the form is submitted to the result page.</p>
-        <p>Each checkbox can be selected independently, allowing either, both, or neither option to be chosen.</p>
-        <p>The layout keeps the controls grouped inside a focused card so they remain easy to find and use.</p>
-        <p>Spacing between the elements helps distinguish the input, options, action, and supporting information.</p>
-        <p>The page also adapts to narrow screens by limiting its width relative to the available viewport.</p>
-        <p>This additional content makes the document taller than the viewport so the page can be scrolled.</p>
-      </section>
-    </main>
+    <div class="shell">
+      <header><div class="brand"><span class="orb"></span> Signal Station</div><div class="status">● systems online</div></header>
+      <main class="hero">
+        <section><p class="status">Transmit a thought</p><h1>Make some <span class="accent">noise.</span></h1><p class="lede">Send a small signal into the void. Pick a frequency, add a message, and see where it lands.</p></section>
+        <section class="panel">
+          <form action="result.html" method="get">
+            <label for="text-input">Your message</label>
+            <input id="text-input" name="text" type="text" placeholder="Type something worth sending..." autocomplete="off" />
+            <label class="checkbox"><input name="option-one" type="checkbox" /> Low frequency</label>
+            <label class="checkbox"><input name="option-two" type="checkbox" /> High frequency</label>
+            <button type="submit">Transmit signal&nbsp; →</button>
+          </form>
+          <p class="note">Your signal is processed locally. No accounts, no tracking, just vibes.</p>
+        </section>
+      </main>
+      <footer class="footer">STATION 01 / READY TO RECEIVE</footer>
+    </div>
   </body>
 </html>
