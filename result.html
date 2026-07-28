@@ -1,38 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Success</title>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signal received</title>
     <style>
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        font-family: Arial, sans-serif;
-        background: #eff6ff;
-        color: #1e3a8a;
-      }
-
-      main {
-        width: min(90%, 520px);
-        padding: 2rem;
-        border-radius: 12px;
-        background: white;
-        box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
-        text-align: center;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(1.5rem, 5vw, 2rem);
-      }
+      * { box-sizing: border-box; } body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; color: #edf4ff; background: #070b14; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+      main { width: min(620px, 100%); padding: clamp(30px, 7vw, 70px); border: 1px solid #273754; border-radius: 28px; background: #0f182b; text-align: center; } .mark { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 28px; border-radius: 50%; color: #07131a; background: #63e6be; font-size: 1.8rem; box-shadow: 0 0 40px rgb(99 230 190 / 35%); } h1 { margin: 0 0 14px; font-size: clamp(2.2rem, 7vw, 4rem); letter-spacing: -.05em; } p { color: #9fb0c9; line-height: 1.6; } .message { margin: 28px 0; padding: 18px; border-radius: 14px; color: #edf4ff; background: #0a1222; font-size: 1.1rem; } a { display: inline-block; margin-top: 12px; color: #63e6be; font-weight: 700; text-decoration: none; }
     </style>
   </head>
-  <body>
-    <main>
-      <h1>ao can now control browser xdd</h1>
-    </main>
-  </body>
+  <body><main><div class="mark">✓</div><h1>Signal received.</h1><p>Your transmission made it through the static.</p><div class="message" id="message">No message attached.</div><a href="index.html">Send another signal&nbsp; →</a></main><script>const params = new URLSearchParams(location.search); const text = params.get('text'); if (text) document.querySelector('#message').textContent = text;</script></body>
 </html>
