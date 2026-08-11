@@ -33,6 +33,13 @@
   <body>
     <main>
       <h1>ao can now control browser xdd</h1>
+      <p id="submitted-text">No text submitted.</p>
+      <a href="index.htm">Submit another response</a>
     </main>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      document.querySelector("#submitted-text").textContent =
+        `You entered: ${params.get("message") || "nothing"}`;
+    </script>
   </body>
 </html>
