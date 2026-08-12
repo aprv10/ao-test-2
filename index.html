@@ -3,116 +3,84 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Simple Input</title>
+    <meta name="description" content="A tiny interactive dashboard for making progress feel lighter." />
+    <title>Small Steps — Tiny wins dashboard</title>
     <style>
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        font-family: Arial, sans-serif;
-        background: #f4f6f8;
-        color: #1f2937;
-      }
-
-      main {
-        width: min(90%, 420px);
-        padding: 2rem;
-        border-radius: 12px;
-        background: white;
-        box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
-      }
-
-      h1 {
-        margin: 0 0 1.5rem;
-        font-size: 1.5rem;
-      }
-
-      h2 {
-        margin-top: 2rem;
-        font-size: 1.25rem;
-      }
-
-      label {
-        display: block;
-        margin-bottom: 0.5rem;
-        font-weight: 600;
-      }
-
-      input,
-      button {
-        width: 100%;
-        padding: 0.75rem;
-        border-radius: 6px;
-        font: inherit;
-      }
-
-      input {
-        border: 1px solid #cbd5e1;
-      }
-
-      input:focus {
-        border-color: #2563eb;
-        outline: 3px solid rgb(37 99 235 / 20%);
-      }
-
-      .checkbox {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        margin-top: 0.75rem;
-        font-weight: 400;
-      }
-
-      .checkbox input {
-        width: auto;
-      }
-
-      button {
-        margin-top: 1rem;
-        border: 0;
-        background: #2563eb;
-        color: white;
-        font-weight: 600;
-        cursor: pointer;
-      }
-
-      button:hover {
-        background: #1d4ed8;
-      }
+      :root { --ink:#20312d; --muted:#72817c; --paper:#f7f6f0; --card:#fffdf8; --line:#dfe6df; --green:#b8d94a; --green-deep:#496a32; --coral:#f47d66; --shadow:0 20px 60px rgba(51,72,59,.12); }
+      * { box-sizing:border-box; }
+      body { margin:0; min-height:100vh; color:var(--ink); background:var(--paper); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      body:before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.28; background-image:radial-gradient(#b8c1ae  .7px, transparent .7px); background-size:18px 18px; mask-image:linear-gradient(to bottom, black, transparent 80%); }
+      button, input { font:inherit; }
+      button { cursor:pointer; }
+      .shell { width:min(1100px, calc(100% - 40px)); margin:auto; padding:26px 0 60px; position:relative; }
+      nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:70px; }
+      .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.04em; font-size:1.1rem; }
+      .brand-mark { width:31px; height:31px; display:grid; place-items:center; border-radius:10px 10px 10px 3px; background:var(--green); color:var(--green-deep); transform:rotate(-7deg); }
+      .brand-mark span { transform:rotate(7deg); }
+      .theme-btn { display:flex; gap:8px; align-items:center; border:1px solid var(--line); border-radius:99px; background:var(--card); color:var(--ink); padding:9px 14px; font-size:.82rem; transition:.2s; }
+      .theme-btn:hover { transform:translateY(-2px); box-shadow:0 5px 15px rgba(0,0,0,.08); }
+      .eyebrow { margin:0 0 15px; color:var(--green-deep); text-transform:uppercase; letter-spacing:.16em; font-size:.73rem; font-weight:800; }
+      h1 { max-width:650px; margin:0; font-size:clamp(3rem, 7vw, 6.5rem); line-height:.91; letter-spacing:-.08em; font-weight:850; }
+      h1 em { color:var(--coral); font-style:normal; }
+      .intro { max-width:470px; margin:23px 0 42px; color:var(--muted); font-size:1.02rem; line-height:1.6; }
+      .grid { display:grid; grid-template-columns:1.1fr .9fr; gap:18px; align-items:stretch; }
+      .card { position:relative; overflow:hidden; border:1px solid rgba(194,207,194,.7); border-radius:24px; background:var(--card); padding:27px; box-shadow:var(--shadow); }
+      .card h2 { margin:0 0 7px; font-size:1.25rem; letter-spacing:-.04em; }
+      .card p { color:var(--muted); font-size:.9rem; line-height:1.5; margin:0; }
+      .progress-card { grid-row:span 2; background:var(--green); border-color:transparent; color:var(--green-deep); }
+      .progress-card:after { content:""; position:absolute; width:210px; height:210px; right:-70px; bottom:-92px; border-radius:50%; border:26px solid rgba(255,255,255,.28); }
+      .progress-card p { color:#587041; }
+      .progress-number { margin:63px 0 12px; font-size:clamp(4rem, 8vw, 7rem); line-height:.8; font-weight:850; letter-spacing:-.1em; }
+      .progress-number small { font-size:1.2rem; letter-spacing:0; vertical-align:top; margin-left:8px; }
+      .bar { height:12px; margin:28px 0 12px; border-radius:99px; background:rgba(255,255,255,.55); overflow:hidden; }
+      .bar span { display:block; height:100%; width:40%; border-radius:inherit; background:var(--green-deep); transition:width .35s ease; }
+      .bar-label { display:flex; justify-content:space-between; font-size:.76rem; font-weight:750; }
+      .task-list { display:grid; gap:10px; margin:20px 0 0; }
+      .task { display:flex; align-items:center; gap:11px; padding:12px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.44); transition:.2s; }
+      .task:hover { border-color:#b4c895; transform:translateX(3px); }
+      .task input { appearance:none; width:20px; height:20px; flex:0 0 20px; margin:0; border:2px solid #adbcaa; border-radius:7px; background:transparent; cursor:pointer; }
+      .task input:checked { border-color:var(--green-deep); background:var(--green-deep); box-shadow:inset 0 0 0 4px var(--card); }
+      .task label { font-size:.9rem; cursor:pointer; }
+      .task.done label { color:var(--muted); text-decoration:line-through; }
+      .mood { margin-top:24px; }
+      .mood-top { display:flex; justify-content:space-between; align-items:end; }
+      .mood-value { color:var(--coral); font-size:1.4rem; font-weight:800; }
+      input[type="range"] { width:100%; margin:22px 0 3px; accent-color:var(--coral); }
+      .range-labels { display:flex; justify-content:space-between; color:var(--muted); font-size:.7rem; }
+      .prompt { margin-top:18px; padding:16px; border-radius:15px; background:#f2eee1; color:#5e6c61; font-size:.85rem; line-height:1.45; }
+      .prompt strong { display:block; color:var(--ink); margin-bottom:4px; }
+      .new-prompt { margin-top:14px; border:0; background:transparent; color:var(--green-deep); padding:0; font-size:.8rem; font-weight:800; }
+      .new-prompt:hover { text-decoration:underline; }
+      .toast { position:fixed; right:22px; bottom:22px; padding:13px 17px; border-radius:13px; color:#fff; background:var(--ink); box-shadow:var(--shadow); transform:translateY(120px); transition:.3s; font-size:.85rem; }
+      .toast.show { transform:translateY(0); }
+      body.dark { --ink:#edf2e8; --muted:#aab7aa; --paper:#1b2420; --card:#24302a; --line:#3b4a40; --green:#b7d55b; --green-deep:#304a2c; --shadow:0 20px 60px rgba(0,0,0,.22); }
+      body.dark .progress-card { color:#304a2c; } body.dark .progress-card p { color:#46613b; } body.dark .prompt { background:#334039; color:#bdc9bb; } body.dark .prompt strong { color:#edf2e8; }
+      @media (max-width:720px) { .shell { width:min(100% - 28px, 560px); padding-top:18px; } nav { margin-bottom:54px; } .grid { grid-template-columns:1fr; } .progress-card { grid-row:auto; min-height:290px; } .progress-number { margin-top:50px; } }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Enter some text</h1>
-      <form action="result.html" method="get">
-        <label for="text-input">Text</label>
-        <input id="text-input" name="text" type="text" placeholder="Type here..." />
-        <label class="checkbox">
-          <input name="option-one" type="checkbox" />
-          Option 1
-        </label>
-        <label class="checkbox">
-          <input name="option-two" type="checkbox" />
-          Option 2
-        </label>
-        <button type="submit">Submit</button>
-      </form>
-      <section>
-        <h2>About this page</h2>
-        <p>This simple page demonstrates a text input, two selectable options, and a submit action.</p>
-        <p>Scroll down to read more about how the page is structured and how its controls work together.</p>
-        <p>The text field can hold a short message before the form is submitted to the result page.</p>
-        <p>Each checkbox can be selected independently, allowing either, both, or neither option to be chosen.</p>
-        <p>The layout keeps the controls grouped inside a focused card so they remain easy to find and use.</p>
-        <p>Spacing between the elements helps distinguish the input, options, action, and supporting information.</p>
-        <p>The page also adapts to narrow screens by limiting its width relative to the available viewport.</p>
-        <p>This additional content makes the document taller than the viewport so the page can be scrolled.</p>
-      </section>
-    </main>
+    <div class="shell">
+      <nav><div class="brand"><span class="brand-mark"><span>✦</span></span> small steps</div><button class="theme-btn" id="themeToggle" type="button">☼ <span>Switch mood</span></button></nav>
+      <header><p class="eyebrow">Tuesday, August 11 · your little dashboard</p><h1>Make room for <em>one good thing.</em></h1><p class="intro">A gentle place to collect momentum. Pick a few small actions, check them off, and let that be enough for today.</p></header>
+      <main class="grid">
+        <section class="card progress-card"><p class="eyebrow">Today’s momentum</p><h2>Small actions add up.</h2><div class="progress-number" id="progressNumber">40<small>%</small></div><p id="progressCopy">Two small wins waiting for you.</p><div class="bar"><span id="progressBar"></span></div><div class="bar-label"><span>keep going gently</span><span id="taskCount">2 / 5</span></div></section>
+        <section class="card"><h2>Your tiny list</h2><p>Nothing heroic. Just something kind to future-you.</p><div class="task-list" id="taskList"><div class="task"><input type="checkbox" id="task1" checked /><label for="task1">Drink a full glass of water</label></div><div class="task"><input type="checkbox" id="task2" /><label for="task2">Step outside for five minutes</label></div><div class="task"><input type="checkbox" id="task3" checked /><label for="task3">Put one thing back</label></div><div class="task"><input type="checkbox" id="task4" /><label for="task4">Send the message</label></div><div class="task"><input type="checkbox" id="task5" /><label for="task5">Notice one good moment</label></div></div></section>
+        <section class="card"><div class="mood-top"><div><h2>How are you arriving?</h2><p>There’s no wrong answer here.</p></div><div class="mood-value" id="moodValue">steady</div></div><div class="mood"><input id="moodRange" type="range" min="1" max="5" value="3" aria-label="How are you feeling?" /><div class="range-labels"><span>foggy</span><span>bright</span></div></div><div class="prompt"><strong id="promptTitle">A small reframe</strong><span id="promptText">You don’t need to feel ready to begin. Beginning is allowed to be the way you get ready.</span></div><button class="new-prompt" id="newPrompt" type="button">Give me another thought ↗</button></section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite">Nice. That counts.</div>
+    <script>
+      const taskInputs = [...document.querySelectorAll('.task input')];
+      const progressNumber = document.querySelector('#progressNumber');
+      const progressBar = document.querySelector('#progressBar');
+      const taskCount = document.querySelector('#taskCount');
+      const progressCopy = document.querySelector('#progressCopy');
+      const toast = document.querySelector('#toast');
+      function updateProgress() { const done = taskInputs.filter(input => input.checked).length; const percent = Math.round(done / taskInputs.length * 100); progressNumber.innerHTML = `${percent}<small>%</small>`; progressBar.style.width = `${percent}%`; taskCount.textContent = `${done} / ${taskInputs.length}`; progressCopy.textContent = done === taskInputs.length ? 'You made space for every small win.' : `${taskInputs.length - done} small ${taskInputs.length - done === 1 ? 'win' : 'wins'} waiting for you.`; taskInputs.forEach(input => input.closest('.task').classList.toggle('done', input.checked)); }
+      taskInputs.forEach(input => input.addEventListener('change', () => { updateProgress(); toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1800); }));
+      const moods = ['foggy', 'tender', 'steady', 'open', 'bright']; const moodRange = document.querySelector('#moodRange'); moodRange.addEventListener('input', () => document.querySelector('#moodValue').textContent = moods[moodRange.value - 1]);
+      const prompts = [['A small reframe', 'You don’t need to feel ready to begin. Beginning is allowed to be the way you get ready.'], ['Permission slip', 'You are allowed to do this slowly, imperfectly, and still call it progress.'], ['Tiny notice', 'Look for one thing that is working. Let your attention rest there for a breath.'], ['For later-you', 'The smallest useful next step is still a gift. Keep it small enough to start.']]; let promptIndex = 0; document.querySelector('#newPrompt').addEventListener('click', () => { promptIndex = (promptIndex + 1) % prompts.length; document.querySelector('#promptTitle').textContent = prompts[promptIndex][0]; document.querySelector('#promptText').textContent = prompts[promptIndex][1]; });
+      document.querySelector('#themeToggle').addEventListener('click', () => { document.body.classList.toggle('dark'); document.querySelector('#themeToggle span').textContent = document.body.classList.contains('dark') ? 'Light mode' : 'Switch mood'; }); updateProgress();
+    </script>
   </body>
 </html>
