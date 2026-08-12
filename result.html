@@ -28,11 +28,26 @@
         margin: 0;
         font-size: clamp(1.5rem, 5vw, 2rem);
       }
+
+      #submitted-values {
+        margin-top: 1rem;
+        color: #475569;
+      }
     </style>
   </head>
   <body>
     <main>
       <h1>ao can now control browser xdd</h1>
+      <p id="submitted-values">Loading submitted values...</p>
     </main>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const submittedText = params.get("message") || "(none)";
+      const optionOne = params.has("option-one") ? "yes" : "no";
+      const optionTwo = params.has("option-two") ? "yes" : "no";
+
+      document.querySelector("#submitted-values").innerHTML =
+        `Text: ${submittedText}<br>Option 1: ${optionOne}<br>Option 2: ${optionTwo}`;
+    </script>
   </body>
 </html>
