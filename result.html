@@ -28,11 +28,28 @@
         margin: 0;
         font-size: clamp(1.5rem, 5vw, 2rem);
       }
+
+      .details {
+        margin-top: 1rem;
+        color: #475569;
+      }
     </style>
   </head>
   <body>
     <main>
       <h1>ao can now control browser xdd</h1>
+      <div class="details" id="submission-details"></div>
     </main>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const text = params.get("text") || "(no text)";
+      const optionOne = params.has("option-one");
+      const optionTwo = params.has("option-two");
+
+      document.getElementById("submission-details").innerHTML = `
+        <p>You submitted: ${text}</p>
+        <p>Options: ${optionOne ? "one " : ""}${optionTwo ? "two" : "none"}</p>
+      `;
+    </script>
   </body>
 </html>
