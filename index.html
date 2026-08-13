@@ -3,116 +3,328 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Simple Input</title>
+    <title>Tiny Tasks</title>
     <style>
-      * {
-        box-sizing: border-box;
+      :root {
+        --paper: #fffdf8;
+        --ink: #25231f;
+        --muted: #777169;
+        --line: #e8e1d6;
+        --accent: #e66a42;
+        --accent-dark: #bf4d2d;
+        --mint: #dceee5;
+        --shadow: 0 18px 45px rgb(75 55 32 / 12%);
       }
+
+      * { box-sizing: border-box; }
 
       body {
         min-height: 100vh;
         margin: 0;
-        display: grid;
-        place-items: center;
-        font-family: Arial, sans-serif;
-        background: #f4f6f8;
-        color: #1f2937;
+        background: #f4eee5;
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
       }
 
-      main {
-        width: min(90%, 420px);
-        padding: 2rem;
-        border-radius: 12px;
-        background: white;
-        box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+      .shell {
+        width: min(94%, 680px);
+        margin: 0 auto;
+        padding: 54px 0 36px;
+      }
+
+      header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 28px;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--accent-dark);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
       }
 
       h1 {
-        margin: 0 0 1.5rem;
-        font-size: 1.5rem;
+        margin: 0;
+        font-family: Georgia, serif;
+        font-size: clamp(2.4rem, 8vw, 4rem);
+        line-height: 0.95;
+        letter-spacing: -0.06em;
       }
 
-      h2 {
-        margin-top: 2rem;
-        font-size: 1.25rem;
+      .subhead { margin: 13px 0 0; color: var(--muted); }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
 
-      label {
-        display: block;
-        margin-bottom: 0.5rem;
-        font-weight: 600;
+      .theme-button {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 9px 14px;
+        background: var(--paper);
+        color: var(--ink);
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.86rem;
+        white-space: nowrap;
       }
 
-      input,
-      button {
-        width: 100%;
-        padding: 0.75rem;
-        border-radius: 6px;
+      .card {
+        border: 1px solid rgb(232 225 214 / 80%);
+        border-radius: 22px;
+        padding: clamp(20px, 5vw, 32px);
+        background: var(--paper);
+        box-shadow: var(--shadow);
+      }
+
+      .add-form { display: flex; gap: 10px; }
+
+      input[type="text"] {
+        min-width: 0;
+        flex: 1;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 13px 14px;
+        background: #fff;
+        color: var(--ink);
         font: inherit;
       }
 
-      input {
-        border: 1px solid #cbd5e1;
+      input[type="text"]:focus {
+        border-color: var(--accent);
+        outline: 3px solid rgb(230 106 66 / 18%);
       }
 
-      input:focus {
-        border-color: #2563eb;
-        outline: 3px solid rgb(37 99 235 / 20%);
+      .add-form button {
+        border: 0;
+        border-radius: 11px;
+        padding: 0 18px;
+        background: var(--accent);
+        color: #fff;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 800;
       }
 
-      .checkbox {
+      .add-form button:hover { background: var(--accent-dark); }
+
+      .toolbar {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
-        margin-top: 0.75rem;
-        font-weight: 400;
+        justify-content: space-between;
+        gap: 14px;
+        margin: 28px 0 20px;
       }
 
-      .checkbox input {
-        width: auto;
-      }
+      .filters { display: flex; gap: 6px; flex-wrap: wrap; }
 
-      button {
-        margin-top: 1rem;
+      .filter {
         border: 0;
-        background: #2563eb;
-        color: white;
-        font-weight: 600;
+        border-radius: 999px;
+        padding: 7px 12px;
+        background: #f1ece4;
+        color: var(--muted);
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.84rem;
+      }
+
+      .filter.active { background: var(--mint); color: #24634b; font-weight: 800; }
+
+      .count { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+
+      .tasks { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+      .task {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 58px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .task:last-child { border-bottom: 0; }
+
+      .task-check {
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        accent-color: var(--accent);
         cursor: pointer;
       }
 
-      button:hover {
-        background: #1d4ed8;
+      .task-title { flex: 1; font-size: 0.98rem; }
+      .task.done .task-title { color: var(--muted); text-decoration: line-through; }
+
+      .delete {
+        border: 0;
+        padding: 7px;
+        background: transparent;
+        color: #aaa096;
+        cursor: pointer;
+        font-size: 1.05rem;
+      }
+
+      .delete:hover { color: var(--accent-dark); }
+
+      .empty { padding: 25px 0 15px; color: var(--muted); text-align: center; }
+
+      .progress {
+        margin-top: 22px;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+      }
+
+      .progress-line { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.83rem; }
+      .progress-line span:last-child { color: var(--muted); }
+      .track { height: 7px; overflow: hidden; border-radius: 99px; background: #eee8df; }
+      .bar { height: 100%; border-radius: inherit; background: var(--accent); transition: width 180ms ease; }
+
+      footer { margin-top: 18px; color: #9a9187; font-size: 0.78rem; text-align: center; }
+
+      @media (max-width: 480px) {
+        .shell { padding-top: 34px; }
+        header { align-items: flex-start; }
+        .theme-button { padding: 8px 10px; }
+        .toolbar { align-items: flex-end; flex-direction: column; }
+        .add-form button { padding: 0 14px; }
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Enter some text</h1>
-      <form action="result.html" method="get">
-        <label for="text-input">Text</label>
-        <input id="text-input" name="text" type="text" placeholder="Type here..." />
-        <label class="checkbox">
-          <input name="option-one" type="checkbox" />
-          Option 1
-        </label>
-        <label class="checkbox">
-          <input name="option-two" type="checkbox" />
-          Option 2
-        </label>
-        <button type="submit">Submit</button>
-      </form>
-      <section>
-        <h2>About this page</h2>
-        <p>This simple page demonstrates a text input, two selectable options, and a submit action.</p>
-        <p>Scroll down to read more about how the page is structured and how its controls work together.</p>
-        <p>The text field can hold a short message before the form is submitted to the result page.</p>
-        <p>Each checkbox can be selected independently, allowing either, both, or neither option to be chosen.</p>
-        <p>The layout keeps the controls grouped inside a focused card so they remain easy to find and use.</p>
-        <p>Spacing between the elements helps distinguish the input, options, action, and supporting information.</p>
-        <p>The page also adapts to narrow screens by limiting its width relative to the available viewport.</p>
-        <p>This additional content makes the document taller than the viewport so the page can be scrolled.</p>
-      </section>
-    </main>
+    <div class="shell">
+      <header>
+        <div>
+          <p class="eyebrow">A very small planner</p>
+          <h1>Tiny tasks.</h1>
+          <p class="subhead">A calm place for the next few things.</p>
+        </div>
+        <button class="theme-button" id="themeButton" type="button">☼ Day mode</button>
+      </header>
+
+      <main class="card">
+        <form class="add-form" id="taskForm">
+          <label class="sr-only" for="taskInput">New task</label>
+          <input id="taskInput" type="text" placeholder="Add a tiny task..." autocomplete="off" />
+          <button type="submit">Add</button>
+        </form>
+
+        <div class="toolbar">
+          <nav class="filters" aria-label="Task filters">
+            <button class="filter active" data-filter="all" type="button">All</button>
+            <button class="filter" data-filter="active" type="button">Open</button>
+            <button class="filter" data-filter="done" type="button">Done</button>
+          </nav>
+          <span class="count" id="count"></span>
+        </div>
+
+        <ul class="tasks" id="tasks"></ul>
+        <p class="empty" id="empty" hidden>Nothing here yet. Enjoy the quiet.</p>
+
+        <div class="progress">
+          <div class="progress-line">
+            <strong>Today’s momentum</strong>
+            <span id="progressText">0 of 0 complete</span>
+          </div>
+          <div class="track"><div class="bar" id="progressBar" style="width: 0%"></div></div>
+        </div>
+      </main>
+      <footer>Keep it tiny · Keep it moving</footer>
+    </div>
+
+    <script>
+      const tasks = [
+        { title: "Water the window plants", done: false },
+        { title: "Reply to one kind email", done: true },
+        { title: "Take a ten-minute walk", done: false },
+      ];
+      let currentFilter = "all";
+      let query = "";
+
+      const taskList = document.querySelector("#tasks");
+      const empty = document.querySelector("#empty");
+      const count = document.querySelector("#count");
+      const progressText = document.querySelector("#progressText");
+      const progressBar = document.querySelector("#progressBar");
+
+      function visibleTasks() {
+        return tasks.filter((task) => {
+          const matchesFilter = currentFilter === "all"
+            || (currentFilter === "done" && task.done)
+            || (currentFilter === "active" && !task.done);
+          return matchesFilter && task.title.includes(query);
+        });
+      }
+
+      function render() {
+        const shown = visibleTasks();
+        taskList.innerHTML = shown.map((task, index) => `
+          <li class="task ${task.done ? "done" : ""}">
+            <input class="task-check" type="checkbox" ${task.done ? "checked" : ""} data-index="${index}" aria-label="Mark ${task.title} complete" />
+            <span class="task-title">${task.title}</span>
+            <button class="delete" type="button" data-delete="${index}" aria-label="Delete ${task.title}">×</button>
+          </li>
+        `).join("");
+
+        empty.hidden = shown.length > 0;
+        count.textContent = `${shown.length} ${shown.length === 1 ? "task" : "tasks"}`;
+        const complete = tasks.filter((task) => task.done).length;
+        progressText.textContent = `${complete} of ${tasks.length} complete`;
+        progressBar.style.width = tasks.length ? `${complete / tasks.length * 100}%` : "0%";
+      }
+
+      document.querySelector("#taskForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = document.querySelector("#taskInput");
+        if (!input.value.trim()) return;
+        tasks.push({ title: input.value.trim(), done: false });
+        input.value = "";
+        render();
+      });
+
+      taskList.addEventListener("change", (event) => {
+        if (!event.target.matches(".task-check")) return;
+        const index = Number(event.target.dataset.index);
+        tasks[index].done = event.target.checked;
+        render();
+      });
+
+      taskList.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-delete]");
+        if (!button) return;
+        tasks.splice(Number(button.dataset.delete), 1);
+        render();
+      });
+
+      document.querySelectorAll(".filter").forEach((button) => {
+        button.addEventListener("click", () => {
+          currentFilter = button.dataset.filter;
+          document.querySelectorAll(".filter").forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+          render();
+        });
+      });
+
+      document.querySelector("#themeButton").addEventListener("click", (event) => {
+        document.body.classList.toggle("dark");
+        event.currentTarget.textContent = document.body.classList.contains("dark") ? "☾ Night mode" : "☼ Day mode";
+      });
+
+      render();
+    </script>
   </body>
 </html>
