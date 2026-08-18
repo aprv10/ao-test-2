@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buggy Task List</title>
+    <style>
+      :root {
+        font-family: Arial, sans-serif;
+        color: #1f2937;
+        background: #f3f4f6;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+      }
+
+      main {
+        width: min(90%, 560px);
+        padding: 2rem;
+        border-radius: 12px;
+        background: white;
+        box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+      }
+
+      h1 {
+        margin-top: 0;
+      }
+
+      form {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      input {
+        flex: 1;
+        padding: 0.65rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font: inherit;
+      }
+
+      button {
+        padding: 0.65rem 1rem;
+        border: 0;
+        border-radius: 6px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+      }
+
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        margin: 1rem 0;
+      }
+
+      .secondary {
+        background: #64748b;
+      }
+
+      #tasks {
+        padding-left: 1.25rem;
+      }
+
+      .task {
+        margin: 0.5rem 0;
+      }
+
+      .dark root {
+        background: #111827;
+        color: #f9fafb;
+      }
+
+      .dark main {
+        background: #1f2937;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>My Task List</h1>
+      <p id="status">0 tasks</p>
+
+      <form id="task-form">
+        <label for="task-input">New task</label>
+        <input id="task-input" name="task" placeholder="e.g. Buy milk" />
+        <button>Add task</button>
+      </form>
+
+      <div class="toolbar">
+        <button id="theme-toggle" class="secondary">Toggle theme</button>
+        <button id="clear-tasks" class="secondary">Clear all</button>
+      </div>
+
+      <ul id="tasks"></ul>
+      <img src="missing-task-illustration.svg" alt="A checklist illustration" width="160" />
+    </main>
+
+    <script>
+      const form = document.querySelector("#task-form");
+      const input = document.querySelector("#task-input");
+      const list = document.querySelector("#tasks");
+      const status = document.querySelector("#task-count");
+      const themeToggle = document.querySelector("#theme-toggle");
+      const clearButton = document.querySelector("#clear-tasks");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!input.value.trim()) return;
+
+        const item = document.createElement("li");
+        item.className = "task";
+        item.textContent = input.value;
+        list.appendChild(item);
+        input.value = "";
+        updateStatus();
+      });
+
+      themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+      });
+
+      clearButton.addEventListener("click", () => {
+        list.innerHTML = "";
+        updateStatus();
+      });
+
+      function updateStatus() {
+        status.textContent = `${list.children.length} tasks`;
+      }
+    </script>
+  </body>
+</html>
